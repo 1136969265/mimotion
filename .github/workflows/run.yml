@@ -1,12 +1,16 @@
 name: 刷步数
 
 on:
+  workflow_dispatch:        # ← API 触发的入口，必须保留
   schedule:
-    - cron: '3 10,12,14 * * *'   # UTC，即北京时间 18:03 / 20:03 / 22:03
-  workflow_dispatch:
+    - cron: '3 10,12,14 * * *'   # 建议改成兜底，或直接删掉
 
 permissions:
   contents: write
+
+concurrency:
+  group: step-fly
+  cancel-in-progress: false
 
 jobs:
   build:
