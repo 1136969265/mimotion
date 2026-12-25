@@ -3,7 +3,7 @@ name: 刷步数
 on:
   workflow_dispatch:        # ← API 触发的入口，必须保留
   schedule:
-    - cron: '55 2,4,6,8,10 * * *'   # 建议改成兜底，或直接删掉
+    - cron: '16 4,6,8,10,14 * * *'   # 建议改成兜底，或直接删掉
 
 permissions:
   contents: write
